@@ -3,232 +3,446 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>مراجعة ثالثة إعدادي</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<title>GradeUp - منصة مراجعة الصف الثالث الإعدادي</title>
+
+<!-- إضافة اللوجو في تبويبة المتصفح (Favicon) -->
+<link rel="icon" type="image/png" href="شحن جميع الا.png">
+<link rel="shortcut icon" type="image/png" href="شحن جميع الا.png">
+<link rel="apple-touch-icon" href="شحن جميع الا.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#15161e;--card:#1e2030;--line:#32354d;--y:#ffd60a;--r:#ff3d5a;--g:#3ddc84;--t:#f3f4f8;--m:#a0a6bd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--t);font-family:Cairo,Tahoma,sans-serif;line-height:1.7}
-.w{max-width:760px;margin:0 auto;padding:16px}
-a{color:inherit;text-decoration:none}
-.top{display:block;text-align:center;background:linear-gradient(135deg,#2a0f18,#2b2608);border:2px solid var(--y);border-radius:16px;padding:18px 12px;box-shadow:0 0 18px #ffd60a44}
-.top b{display:block;font-size:1.35rem;font-weight:900;color:var(--y)}
-.top span{color:var(--t);font-size:.95rem}
-.top i{display:inline-block;margin-top:8px;background:var(--r);color:#fff;font-style:normal;font-weight:700;padding:6px 18px;border-radius:99px}
-h1{font-size:1.6rem;font-weight:900;margin:22px 0 4px}h2{font-size:1.15rem;margin:22px 0 10px;color:var(--y)}
-p.s{color:var(--m);margin:0}
-.lk{display:flex;gap:10px;flex-wrap:wrap}
-.lk a{flex:1;min-width:140px;text-align:center;padding:12px;border-radius:12px;border:1.5px solid var(--r);background:var(--card);font-weight:700}
-.lk a:hover{background:var(--r)}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.sub{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:22px 10px;text-align:center;cursor:pointer;font:inherit;color:inherit;font-size:1.1rem;font-weight:700}
-.sub:hover,.sub:focus-visible{border-color:var(--y);box-shadow:0 0 14px #ffd60a44;outline:none}
-.sub em{display:block;font-size:2rem;font-style:normal}
-.u{display:block;width:100%;margin-bottom:10px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;text-align:right;font:inherit;color:inherit;font-size:1.05rem;font-weight:700;cursor:pointer}
-.u.on:hover{border-color:var(--y)}.u.off{opacity:.5;cursor:default}.u small{color:var(--m);font-weight:400;margin-inline-start:8px}
-.bk{background:none;border:0;color:var(--y);font:inherit;font-weight:700;cursor:pointer;padding:6px 0}
-.q{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-.q.bad{border-color:var(--r)}.q.ok{border-color:var(--g)}
-.qt{font-weight:700;margin-bottom:8px}.tag{color:var(--y);font-size:.8rem;margin-inline-end:6px}
-.o{display:block;padding:9px 12px;margin:6px 0;border:1.5px solid var(--line);border-radius:10px;cursor:pointer}
-.o:has(input:checked){border-color:var(--y);background:#ffd60a1a}
-.o input{margin-inline-end:8px;accent-color:var(--y)}
-textarea{width:100%;min-height:80px;background:var(--bg);color:var(--t);border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit}
-.b{background:var(--y);color:#15161e;border:0;border-radius:12px;padding:12px 20px;font:inherit;font-weight:900;font-size:1.05rem;cursor:pointer}
-.b.r{background:var(--r);color:#fff}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;display:flex;justify-content:space-between;align-items:center;z-index:5;border-bottom:1px solid var(--line)}
-.tm{color:var(--y);font-weight:900;font-variant-numeric:tabular-nums}
-.big{text-align:center;background:var(--card);border:2px solid var(--y);border-radius:16px;padding:18px;margin:14px 0}
-.big strong{font-size:2.4rem;color:var(--y);display:block;line-height:1.2}
-.st{display:flex;justify-content:space-around;gap:6px;margin-top:10px;color:var(--m);font-size:.9rem}.st b{display:block;color:var(--t);font-size:1.1rem}
-.ans{margin-top:6px;padding:8px 10px;border-radius:8px;background:#3ddc8420;color:var(--g)}
-.me{color:var(--r)}
-.sf button{font:inherit;font-weight:700;border-radius:10px;padding:8px 12px;margin:6px 6px 0 0;cursor:pointer;background:none;color:var(--t);border:1.5px solid var(--line)}
-.sf button.a{border-color:var(--g);background:#3ddc8426}.sf button.w{border-color:var(--r);background:#ff3d5a26}
-:root{--bg:#1c1257;--card:#2b1f78;--line:#6a4ff0;--y:#ffe600;--r:#ff2e97;--g:#2dffb0;--c:#00e5ff;--p:#b44dff;--t:#ffffff;--m:#cfc6ff}
-body{background:radial-gradient(circle at 12% 8%,#ff2e9755 0,transparent 38%),radial-gradient(circle at 92% 22%,#00e5ff44 0,transparent 36%),radial-gradient(circle at 50% 100%,#b44dff66 0,transparent 45%),linear-gradient(160deg,#241a7a,#14104a);background-attachment:fixed;min-height:100vh}
-.top{background:linear-gradient(120deg,#ff2e97,#b44dff 50%,#00e5ff);border:0;box-shadow:0 0 28px #ff2e9799,0 0 60px #00e5ff44;animation:gl 3s ease-in-out infinite alternate}
-@keyframes gl{to{box-shadow:0 0 38px #00e5ffaa,0 0 70px #ff2e9766}}
-@media(prefers-reduced-motion:reduce){.top{animation:none}}
-.top b{color:#fff;font-size:1.5rem;text-shadow:0 0 14px #0006}
-.top i{background:var(--y);color:#1c1257;box-shadow:0 0 16px #ffe600aa}
-h1{background:linear-gradient(90deg,var(--y),var(--r),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.9rem}
-h2{color:var(--c);text-shadow:0 0 12px #00e5ff77}
-.lk a{border:0;color:#fff;font-weight:900;box-shadow:0 0 14px #0004}
-.lk a:nth-child(1){background:linear-gradient(135deg,#ff2e97,#ff7a00)}
-.lk a:nth-child(2){background:linear-gradient(135deg,#ff2e4d,#ff2e97)}
-.lk a:nth-child(3){background:linear-gradient(135deg,#00b8ff,#00e5ff);color:#0c0a3a}
-.lk a:hover{transform:translateY(-2px);filter:brightness(1.15)}
-.sub{border:0;color:#fff;font-size:1.2rem;font-weight:900;padding:28px 10px;transition:transform .15s}
-.sub:hover,.sub:focus-visible{transform:translateY(-4px) scale(1.02)}
-.sub em{font-size:2.4rem;margin-bottom:4px}
-.g .sub:nth-child(1){background:linear-gradient(135deg,#ff2e97,#ff8a00);box-shadow:0 0 22px #ff2e9788}
-.g .sub:nth-child(2){background:linear-gradient(135deg,#00e5ff,#2d7bff);box-shadow:0 0 22px #00e5ff88}
-.g .sub:nth-child(3){background:linear-gradient(135deg,#2dffb0,#00b86b);color:#0b2a1e;box-shadow:0 0 22px #2dffb088}
-.g .sub:nth-child(4){background:linear-gradient(135deg,#b44dff,#ff2e97);box-shadow:0 0 22px #b44dff88}
-.u{border:2px solid var(--line);background:#ffffff14}
-.u.on{border-color:var(--c);box-shadow:0 0 14px #00e5ff55}.u.on:hover{border-color:var(--y)}
-.q{background:#ffffff12;border:2px solid var(--line)}
-.o{border:2px solid #6a4ff088;background:#ffffff0d}
-.o:has(input:checked){border-color:var(--y);background:#ffe60026;box-shadow:0 0 10px #ffe60055}
-.tag{color:var(--c);font-weight:700}
-.b{background:linear-gradient(90deg,var(--y),#ff9f1c);box-shadow:0 0 18px #ffe60088;color:#1c1257}
-.b.r{background:linear-gradient(90deg,var(--r),var(--p));color:#fff;box-shadow:0 0 18px #ff2e9788}
-.bar{background:#1c1257ee;backdrop-filter:blur(8px);border-bottom:2px solid var(--p)}
-.tm{color:var(--g);text-shadow:0 0 10px #2dffb0}
-.big{background:linear-gradient(135deg,#ff2e9733,#00e5ff33);border:2px solid var(--c);box-shadow:0 0 24px #00e5ff55}
-.big strong{color:var(--y);text-shadow:0 0 16px #ffe600aa}
-.q.bad{border-color:var(--r)}
-.ans{background:#2dffb024;color:var(--g)}.me{color:#ff6fb5}
-textarea{background:#ffffff14;border:2px solid var(--line)}
-:root{--bg:#20223a;--card:#282b48;--line:#3d4170;--y:#ffe600;--r:#ff2e5f;--t:#fff;--m:#b4b9d6}
-body{background:var(--bg)!important;min-height:100vh}
-.top{background:var(--card);border:2px solid var(--y);animation:none;box-shadow:0 0 14px #ffe600aa,inset 0 0 14px #ffe60033}
-.top b{color:var(--y);text-shadow:0 0 10px #ffe60099}
-.top i{background:var(--r);color:#fff;box-shadow:0 0 12px #ff2e5faa}
-h1{background:none;color:#fff;-webkit-text-fill-color:#fff}
-h2{color:var(--y);text-shadow:0 0 10px #ffe60077}
-.lk a,.sub,.u,.q{background:var(--card)!important;color:#fff;box-shadow:none}
-.lk a{border:2px solid var(--r)!important;box-shadow:0 0 12px #ff2e5f88!important}
-.lk a:hover{background:var(--r)!important;transform:none;filter:none}
-.g .sub{border:2px solid var(--y)!important;box-shadow:0 0 14px #ffe60088,inset 0 0 12px #ffe60022!important;color:#fff}
-.g .sub:nth-child(even){border-color:var(--r)!important;box-shadow:0 0 14px #ff2e5f99,inset 0 0 12px #ff2e5f22!important}
-.sub:hover,.sub:focus-visible{transform:translateY(-3px)}
-.u.on{border:2px solid var(--y)!important;box-shadow:0 0 12px #ffe60066!important}
-.u.off{border:2px dashed var(--line)!important}
-.q{border:2px solid var(--line)!important}
-.q.bad{border-color:var(--r)!important;box-shadow:0 0 10px #ff2e5f66}
-.o{background:transparent;border:2px solid var(--line)}
-.o:has(input:checked){border-color:var(--y);background:#ffe60018;box-shadow:0 0 8px #ffe60066}
-.tag,.tm{color:var(--y);text-shadow:none}
-.b{background:var(--y);color:#20223a;box-shadow:0 0 14px #ffe60088}
-.b.r{background:var(--r);color:#fff;box-shadow:0 0 14px #ff2e5f88}
-.bar{background:var(--bg);backdrop-filter:none;border-bottom:2px solid var(--y)}
-.big{background:var(--card);border:2px solid var(--y);box-shadow:0 0 16px #ffe60077}
-.ans{background:#ffe60014;color:var(--y)}.me{color:var(--r)}
-:root{--r:#ffe600;--t:#fff;--m:#fff}
-body,.qt,.o,.u,.sub,.lk a,.p.s,p.s,h1,h2,.tag,.st,.st b,.big span,.bar b,.small,small,.me,.ans,textarea{color:#fff!important;-webkit-text-fill-color:#fff}
-p.s,small,.st{opacity:1}
-.top b{color:#fff!important;text-shadow:0 0 10px #ffe600}
-.top span{color:#fff!important}
-.top i{background:var(--y);color:#20223a!important;box-shadow:0 0 14px #ffe600aa;font-weight:900}
-.lk a{border:2px solid var(--y)!important;box-shadow:0 0 12px #ffe60088!important}
-.lk a:hover{background:var(--y)!important;color:#20223a!important;-webkit-text-fill-color:#20223a}
-.g .sub,.g .sub:nth-child(even){border-color:var(--y)!important;box-shadow:0 0 14px #ffe60088,inset 0 0 12px #ffe60022!important}
-.q.bad{border-color:var(--y)!important;box-shadow:0 0 10px #ffe60066}
-.ans{background:#ffe60022}
-.b,.b.r{background:var(--y);color:#20223a!important;-webkit-text-fill-color:#20223a;box-shadow:0 0 14px #ffe60088}
-.tm,.big strong{color:var(--y)!important;-webkit-text-fill-color:var(--y)}
-.sf button{color:#fff}.sf button.a,.sf button.w{border-color:var(--y);background:#ffe60026}
+:root {
+  --bg-color: #0d0e12;
+  --card-bg: #1a1c23;
+  --card-border: #2e323f;
+  --neon-yellow: #ffe600;
+  --neon-yellow-glow: rgba(255, 230, 0, 0.45);
+  --neon-cyan: #00f0ff;
+  --neon-red: #ff2a5f;
+  --neon-green: #00ff88;
+  --text-main: #ffffff;
+  --text-muted: #b0b5c0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+html { scroll-behavior: smooth; }
+body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.8; min-height: 100vh; padding-bottom: 40px; }
+
+/* Upper Navigation Bar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13, 14, 18, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--neon-yellow);
+  box-shadow: 0 4px 20px var(--neon-yellow-glow);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.nav-brand img {
+  height: 42px;
+  width: auto;
+  border-radius: 8px;
+  box-shadow: 0 0 10px var(--neon-yellow-glow);
+}
+.nav-brand span {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--neon-yellow);
+  text-shadow: 0 0 12px var(--neon-yellow-glow);
+}
+.nav-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nav-btn {
+  background: transparent;
+  color: var(--text-main);
+  border: 1.5px solid var(--neon-yellow);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.nav-btn:hover {
+  background: var(--neon-yellow);
+  color: #000;
+  box-shadow: 0 0 12px var(--neon-yellow);
+}
+
+/* Page Layout Wrapper */
+.w { max-width: 800px; margin: 25px auto; padding: 0 16px; }
+
+/* Promotional Banner */
+.top-banner {
+  display: block;
+  text-align: center;
+  background: linear-gradient(135deg, #1f1b00, #332b00);
+  border: 2px solid var(--neon-yellow);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 25px;
+  box-shadow: 0 0 20px var(--neon-yellow-glow);
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+.top-banner:hover { transform: translateY(-2px); }
+.top-banner b { display: block; font-size: 1.25rem; color: var(--neon-yellow); text-shadow: 0 0 8px var(--neon-yellow-glow); }
+.top-banner span { color: var(--text-main); font-size: 0.95rem; }
+.top-banner i { display: inline-block; margin-top: 8px; background: var(--neon-yellow); color: #000; font-style: normal; font-weight: 900; padding: 6px 22px; border-radius: 20px; }
+
+/* Hero Welcome Box */
+.hero {
+  text-align: center;
+  background: var(--card-bg);
+  border: 2px solid var(--neon-yellow);
+  border-radius: 20px;
+  padding: 28px 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 0 25px var(--neon-yellow-glow);
+}
+.hero-logo { width: 130px; height: auto; border-radius: 12px; margin-bottom: 14px; box-shadow: 0 0 18px var(--neon-yellow-glow); }
+.hero h1 { font-size: 2.1rem; color: var(--neon-yellow); text-shadow: 0 0 14px var(--neon-yellow-glow); margin-bottom: 12px; font-weight: 900; }
+.hero p { font-size: 1.15rem; color: var(--text-main); max-width: 680px; margin: 0 auto 18px; font-weight: 600; line-height: 1.8; }
+
+/* Social Icons Section */
+.social-sec { margin-top: 15px; }
+.social-title { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 12px; font-weight: 700; }
+.social-grid { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.social-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+.social-btn.tiktok { background: #010101; border: 1.5px solid #ff0050; box-shadow: 0 0 10px rgba(255,0,80,0.3); }
+.social-btn.tiktok:hover { box-shadow: 0 0 18px rgba(255,0,80,0.7); transform: translateY(-2px); }
+.social-btn.youtube { background: #1f0000; border: 1.5px solid #ff0000; box-shadow: 0 0 10px rgba(255,0,0,0.3); }
+.social-btn.youtube:hover { box-shadow: 0 0 18px rgba(255,0,0,0.7); transform: translateY(-2px); }
+.social-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+/* Titles */
+h2.sec-title { font-size: 1.4rem; color: var(--neon-yellow); margin: 30px 0 16px; text-shadow: 0 0 8px var(--neon-yellow-glow); }
+
+/* Subject Cards Grid */
+.g { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
+.sub {
+  background: var(--card-bg);
+  border: 2px solid var(--neon-yellow);
+  border-radius: 16px;
+  padding: 22px 10px;
+  text-align: center;
+  cursor: pointer;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 900;
+  box-shadow: 0 0 12px var(--neon-yellow-glow);
+  transition: all 0.25s ease;
+}
+.sub:hover { transform: translateY(-4px); background: #252833; box-shadow: 0 0 22px var(--neon-yellow); }
+.sub em { display: block; font-size: 2.3rem; font-style: normal; margin-bottom: 6px; }
+
+/* Unit / Quiz Styles */
+.u { display: block; width: 100%; margin-bottom: 12px; background: var(--card-bg); border: 2px solid var(--card-border); border-radius: 14px; padding: 16px; text-align: right; color: var(--text-main); font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
+.u.on { border-color: var(--neon-yellow); box-shadow: 0 0 10px var(--neon-yellow-glow); }
+.u.on:hover { background: #252833; }
+.u.off { opacity: 0.4; cursor: not-allowed; }
+.u small { color: var(--text-muted); font-weight: 400; margin-inline-start: 10px; }
+
+.bk { background: none; border: none; color: var(--neon-yellow); font-size: 1.1rem; font-weight: 900; cursor: pointer; padding: 8px 0; display: inline-flex; align-items: center; margin-bottom: 10px; }
+.q { background: var(--card-bg); border: 2px solid var(--card-border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+.q.bad { border-color: var(--neon-red); box-shadow: 0 0 10px rgba(255,42,95,0.4); }
+.q.ok { border-color: var(--neon-green); box-shadow: 0 0 10px rgba(0,255,136,0.4); }
+.qt { font-weight: 700; font-size: 1.1rem; margin-bottom: 12px; }
+.tag { color: var(--neon-cyan); font-size: 0.85rem; margin-inline-end: 8px; font-weight: 900; }
+
+.o { display: block; padding: 10px 14px; margin: 8px 0; border: 2px solid var(--card-border); border-radius: 10px; cursor: pointer; font-size: 1rem; transition: 0.2s; }
+.o:has(input:checked) { border-color: var(--neon-yellow); background: rgba(255, 230, 0, 0.12); box-shadow: 0 0 8px var(--neon-yellow-glow); }
+.o input { margin-inline-end: 10px; accent-color: var(--neon-yellow); }
+
+textarea { width: 100%; min-height: 85px; background: var(--bg-color); color: #fff; border: 2px solid var(--card-border); border-radius: 10px; padding: 12px; font-size: 1rem; margin-top: 8px; }
+textarea:focus { border-color: var(--neon-yellow); outline: none; }
+
+.b { background: var(--neon-yellow); color: #000; border: none; border-radius: 12px; padding: 14px 24px; font-weight: 900; font-size: 1.1rem; cursor: pointer; box-shadow: 0 0 15px var(--neon-yellow-glow); transition: 0.2s; width: 100%; margin-top: 10px; }
+.b:hover { filter: brightness(1.1); transform: scale(1.01); }
+.b.r { background: var(--neon-red); color: #fff; box-shadow: 0 0 15px rgba(255,42,95,0.5); }
+
+.bar { position: sticky; top: 68px; background: rgba(13, 14, 18, 0.95); padding: 10px 0; display: flex; justify-content: space-between; align-items: center; z-index: 90; border-bottom: 2px solid var(--neon-yellow); margin-bottom: 18px; }
+.tm { color: var(--neon-yellow); font-weight: 900; font-size: 1.2rem; font-variant-numeric: tabular-nums; text-shadow: 0 0 8px var(--neon-yellow-glow); }
+
+.big { text-align: center; background: var(--card-bg); border: 2px solid var(--neon-yellow); border-radius: 16px; padding: 22px; margin: 15px 0; box-shadow: 0 0 20px var(--neon-yellow-glow); }
+.big strong { font-size: 2.6rem; color: var(--neon-yellow); display: block; text-shadow: 0 0 12px var(--neon-yellow-glow); }
+.st { display: flex; justify-content: space-around; gap: 8px; margin-top: 14px; color: var(--text-muted); font-size: 0.95rem; }
+.st b { display: block; color: #fff; font-size: 1.2rem; }
+.ans { margin-top: 8px; padding: 10px; border-radius: 8px; background: rgba(0, 255, 136, 0.15); color: var(--neon-green); font-weight: 700; }
+.me { color: var(--neon-red); font-weight: 700; }
+
+.sf button { font-weight: 700; border-radius: 8px; padding: 8px 14px; margin: 8px 6px 0 0; cursor: pointer; background: transparent; color: #fff; border: 2px solid var(--card-border); }
+.sf button.a { border-color: var(--neon-green); background: rgba(0, 255, 136, 0.2); }
+.sf button.w { border-color: var(--neon-red); background: rgba(255, 42, 95, 0.2); }
 </style>
 </head>
-<body><div class="w" id="app"></div>
+<body>
+
+<!-- Header Navigation -->
+<header class="navbar">
+  <div class="nav-brand" onclick="home()">
+    <img src="شحن جميع الا.png" alt="GradeUp Logo">
+    <span>GradeUp</span>
+  </div>
+  <nav class="nav-links">
+    <button class="nav-btn" onclick="home()">الرئيسية</button>
+    <button class="nav-btn" onclick="units('sc')">علوم</button>
+    <button class="nav-btn" onclick="units('dr')">دراسات</button>
+    <button class="nav-btn" onclick="units('rl')">دين إسلامي</button>
+    <button class="nav-btn" onclick="units('ic')">تكنولوجيا</button>
+  </nav>
+</header>
+
+<div class="w" id="app"></div>
+
 <script>
-// m = اختر، t = صح/خطأ (1 صح)، e = مقالي (تقييم ذاتي)
-const D={
-dr:{n:"دراسات",i:"🌍",q:[
-["m","يجري بالسهول الوسطى في قارة أمريكا الشمالية نهر:",["الأمازون","مري","دارلنج","المسيسبي"],3],
-["m","تمتد جبال الإنديز بقارة أمريكا الجنوبية في جهتها:",["الشمالية","الشرقية","الجنوبية","الغربية"],3],
-["m","المظهر التضاريسي الذي يشغل نحو ثلثي مساحة أستراليا هو:",["جبال الحاجز الكبير","هضبة غرب أستراليا","السهول الفيضية","السهول الساحلية"],1],
-["m","يصب نهرا مري ودارلنج بقارة أستراليا في:",["المحيط الهادي","بحر المرجان","بحر آرافورا","الخليج الأسترالي الكبير"],3],
-["m","نشأت حضارة الإنكا في قارة أمريكا الجنوبية في جزئها:",["الشمالي","الشرقي","الغربي","الجنوبي"],2],
-["m","ظهرت القرى في حضارة المايا نتيجة لمعرفة شعبها:",["الزراعة المنتقلة","الزراعة المستقرة","التجارة الداخلية","الصناعة"],1],
-["t","يعد نهر المسيسبي أقصر أنهار قارة أمريكا الشمالية.",0],
-["t","تتسم السهول الساحلية الشرقية للأمريكتين بالضيق.",0],
-["t","كان الملك في حضارة المايا يجمع بين السلطتين السياسية والدينية.",1],
-["t","تكثر الأنهار دائمة الجريان في قارة أستراليا.",0],
-["e","علل: سعي الأوروبيين لاكتشاف طرق تجارية جديدة.","للوصول إلى الهند وبلاد الشرق وتجارة التوابل والحرير بعد أن سيطر العثمانيون على الطرق التقليدية."],
-["e","بم تفسر: دفن شعب المايا مجوهرات وأدوات الملوك والكهنة معهم عند وفاتهم؟","لاعتقادهم بوجود حياة أخرى بعد الموت."]]},
-sc:{n:"علوم",i:"🧪",q:[
-["m","احتراق سلك تنظيف الأواني المصنوع من الحديد في الهواء يعد أحد تفاعلات:",["الاتحاد المباشر","الانحلال الحراري","الإحلال المزدوج","الإحلال البسيط"],0],
-["m","الغاز المتصاعد عند تسخين أكسيد الزئبق الأحمر هو:",["الهيدروجين","الأكسجين","النيتروجين","ثاني أكسيد الكربون"],1],
-["m","التفاعل 2Na + 2H₂O → 2NaOH + H₂ إحلال بسيط، أما NaOH + HCl → NaCl + H₂O فهو:",["إحلال بسيط","إحلال مزدوج","اتحاد مباشر","انحلال حراري"],1],
-["m","عند غمر ساق من الخارصين في محلول كبريتات النحاس فإن الخارصين:",["يتأكسد","يختزل","يصبح أزرق اللون","يترسب في المحلول"],0],
-["m","يتحول لون كلوريد الكوبالت الأزرق إلى الوردي في وجود:",["H₂O","CO₂","SO₂","NO₂"],0],
-["m","المادة التي تسبب إدمان التدخين هي:",["القطران","النيكوتين","بخار الماء","الأكسجين"],1],
-["m","المادة التي تتلف جدران الحويصلات الهوائية وتقلل مساحة تبادل الغازات هي:",["النيكوتين","الرماد","القطران","الرصاص"],2],
-["m","الغاز الذي يقلل من قدرة الدم على نقل الأكسجين هو:",["ثاني أكسيد الكربون","أول أكسيد الكربون","النيتروجين","الأكسجين"],1],
-["t","يعد غاز أول أكسيد الكربون من الغازات الخطيرة على صحة الإنسان.",1],
-["t","يتفاعل الصوديوم بشدة مع الماء البارد، بينما يتفاعل الماغنسيوم مع الماء الساخن.",1],
-["e","اكتب المعادلة الكيميائية الموزونة للاحتراق التام لغاز الميثان.","CH₄ + 2O₂ → CO₂ + 2H₂O"],
-["e","في التفاعل Mg + 2HCl → MgCl₂ + H₂ وضح الأكسدة والاختزال.","الماغنسيوم يفقد إلكترونين فيتأكسد، وأيون الهيدروجين يكتسب إلكترونات فيختزل."]]},
-rl:{n:"دين",i:"🕌",q:[
-["m","وُلد الإمام أبو حنيفة في:",["المدينة","الكوفة","مكة","بغداد"],1],
-["m","من أبرز تلاميذ الإمام أبي حنيفة:",["أحمد بن حنبل","حماد بن أبي سليمان","أبو يوسف","الشافعي"],2],
-["m","لُقب أبو حنيفة بالإمام الأعظم لما تميز به من:",["علم غزير","ورع عظيم","مكانة رفيعة","جميع ما سبق"],3],
-["m","من مؤلفات الإمام أبي حنيفة:",["الموطأ","الأم","الفقه الأكبر","الجامع الصحيح"],2],
-["m","توفي الإمام أبو حنيفة في بغداد عام:",["120هـ","130هـ","145هـ","150هـ"],3],
-["m","من وسائل الثبات على الطاعة:",["التسويف","تنظيم الوقت","الإهمال","الكسل"],1],
-["m","من علامات المؤمن الصادق:",["الانشغال بالدنيا","كثرة النوم","المداومة على الطاعة","التسويف والكسل"],2],
-["t","اعتمد الإمام أبو حنيفة في فقهه على القرآن والسنة فقط.",0],
-["t","عُرف أبو حنيفة بصدقه في التجارة وعدله في التعامل.",1],
-["t","تقتصر العبادة في الإسلام على الصلاة والصيام فقط.",0],
-["t","النبي ﷺ لم يخطط للهجرة وترك الأمر لله متوكلاً عليه.",0],
-["e","ما المقصود بقول النبي ﷺ: «أحب الأعمال إلى الله أدومها وإن قل»؟","أن العمل القليل المستمر أحب إلى الله من العمل الكثير المنقطع."]]},
-ic:{n:"تكنولوجيا",i:"💻",q:[
-["m","ما التعريف الصحيح للخوارزمية؟",["برنامج كمبيوتر جاهز للتشغيل","مجموعة من الخطوات العشوائية","مجموعة من الخطوات المرتبة والمنطقية لحل مشكلة","لغة برمجة متخصصة"],2],
-["m","أي شكل يستخدم للبداية والنهاية في خريطة التدفق؟",["المستطيل","الشكل البيضاوي","المعين","متوازي الأضلاع"],1],
-["m","أي شكل في خريطة التدفق يستخدم لاتخاذ القرار (الشرط)؟",["الشكل البيضاوي","المستطيل","المعين","متوازي الأضلاع"],2],
-["m","ما الغرض من متوازي الأضلاع في خريطة التدفق؟",["العمليات الحسابية","اتخاذ القرارات","الإدخال والإخراج","بداية ونهاية البرنامج"],2],
-["m","أي نوع من الخوارزميات يعتمد على جملة if للتحقق من شرط معين؟",["التسلسلية","الشرطية","التكرارية","الترتيب"],1],
-["m","أي مما يلي يمثل الخطوة الأولى عند مواجهة مشكلة جديدة؟",["التعرف على الأنماط","تحليل المشكلة","التجريد","تصميم الخوارزمية"],1],
-["m","المصطلح الذي يعبر عن التركيز على المعلومات المهمة واستبعاد التفاصيل غير الضرورية:",["الخوارزمية","تحليل المشكلة","التعرف على الأنماط","التجريد"],3],
-["m","ماذا يحدث إذا أدخل المستخدم كلمة «عشرة» عند استخدام الدالة int() في بايثون؟",["يتم تحويلها إلى 10","يظهر خطأ ValueError","تأخذ القيمة 0","يتجاهل الإدخال"],1],
-["t","الجملة if تستخدم في الخوارزميات التكرارية فقط.",0],
-["t","المستطيل في خريطة التدفق يمثل العمليات الحسابية أو الخطوات الثابتة.",1],
-["t","في بايثون تقوم الدالة range(1, 6) بتوليد الأرقام من 1 إلى 6.",0],
-["t","في بايثون يستخدم الرمز % لحساب باقي القسمة.",1],
-["t","إذا كان باقي قسمة رقم على 2 يساوي صفراً فهذا يعني أن الرقم فردي.",0],
-["t","التعلم العميق يستخدم الشبكات العصبية الاصطناعية.",1]]}
+const D = {
+  sc: { n: "علوم", i: "🧪", q: [
+    ["m", "احتراق سلك تنظيف الأواني المصنوع من الحديد في الهواء يعد أحد تفاعلات:", ["الاتحاد المباشر", "الانحلال الحراري", "الإحلال المزدوج", "الإحلال البسيط"], 0],
+    ["m", "الغاز المتصاعد عند تسخين أكسيد الزئبق الأحمر هو:", ["الهيدروجين", "الأكسجين", "النيتروجين", "ثاني أكسيد الكربون"], 1],
+    ["m", "التفاعل 2Na + 2H₂O → 2NaOH + H₂ إحلال بسيط، أما NaOH + HCl → NaCl + H₂O فهو:", ["إحلال بسيط", "إحلال مزدوج", "اتحاد مباشر", "انحلال حراري"], 1],
+    ["m", "عند غمر ساق من الخارصين في محلول كبريتات النحاس فإن الخارصين:", ["يتأكسد", "يختزل", "يصبح أزرق اللون", "يترسب في المحلول"], 0],
+    ["m", "يتحول لون كلوريد الكوبالت الأزرق إلى الوردي في وجود:", ["H₂O", "CO₂", "SO₂", "NO₂"], 0],
+    ["m", "المادة التي تسبب إدمان التدخين هي:", ["القطران", "النيكوتين", "بخار الماء", "الأكسجين"], 1],
+    ["m", "المادة التي تتلف جدران الحويصلات الهوائية وتقلل مساحة تبادل الغازات هي:", ["النيكوتين", "الرماد", "القطران", "الرصاص"], 2],
+    ["m", "الغاز الذي يقلل من قدرة الدم على نقل الأكسجين هو:", ["ثاني أكسيد الكربون", "أول أكسيد الكربون", "النيتروجين", "الأكسجين"], 1],
+    ["t", "يعد غاز أول أكسيد الكربون من الغازات الخطيرة على صحة الإنسان.", 1],
+    ["t", "يتفاعل الصوديوم بشدة مع الماء البارد، بينما يتفاعل الماغنسيوم مع الماء الساخن.", 1],
+    ["e", "اكتب المعادلة الكيميائية الموزونة للاحتراق التام لغاز الميثان.", "CH₄ + 2O₂ → CO₂ + 2H₂O"],
+    ["e", "في التفاعل Mg + 2HCl → MgCl₂ + H₂ وضح الأكسدة والاختزال.", "الماغنسيوم يفقد إلكترونين فيتأكسد، وأيون الهيدروجين يكتسب إلكترونات فيختزل."]
+  ]},
+  dr: { n: "دراسات اجتماعية", i: "🌍", q: [
+    ["m", "يجري بالسهول الوسطى في قارة أمريكا الشمالية نهر:", ["الأمازون", "مري", "دارلنج", "المسيسبي"], 3],
+    ["m", "تمتد جبال الإنديز بقارة أمريكا الجنوبية في جهتها:", ["الشمالية", "الشرقية", "الجنوبية", "الغربية"], 3],
+    ["m", "المظهر التضاريسي الذي يشغل نحو ثلثي مساحة أستراليا هو:", ["جبال الحاجز الكبير", "هضبة غرب أستراليا", "السهول الفيضية", "السهول الساحلية"], 1],
+    ["m", "يصب نهرا مري ودارلنج بقارة أستراليا في:", ["المحيط الهادي", "بحر المرجان", "بحر آرافورا", "الخليج الأسترالي الكبير"], 3],
+    ["m", "نشأت حضارة الإنكا في قارة أمريكا الجنوبية في جزئها:", ["الشمالي", "الشرقي", "الغربي", "الجنوبي"], 2],
+    ["m", "ظهرت القرى في حضارة المايا نتيجة لمعرفة شعبها:", ["الزراعة المنتقلة", "الزراعة المستقرة", "التجارة الداخلية", "الصناعة"], 1],
+    ["t", "يعد نهر المسيسبي أقصر أنهار قارة أمريكا الشمالية.", 0],
+    ["t", "تتسم السهول الساحلية الشرقية للأمريكتين بالضيق.", 0],
+    ["t", "كان الملك في حضارة المايا يجمع بين السلطتين السياسية والدينية.", 1],
+    ["t", "تكثر الأنهار دائمة الجريان في قارة أستراليا.", 0],
+    ["e", "علل: سعي الأوروبيين لاكتشاف طرق تجارية جديدة.", "للوصول إلى الهند وبلاد الشرق وتجارة التوابل والحرير بعد أن سيطر العثمانيون على الطرق التقليدية."],
+    ["e", "بم تفسر: دفن شعب المايا مجوهرات وأدوات الملوك والكهنة معهم عند وفاتهم؟", "لاعتقادهم بوجود حياة أخرى بعد الموت."]
+  ]},
+  rl: { n: "دين إسلامي", i: "🕌", q: [
+    ["m", "وُلد الإمام أبو حنيفة في:", ["المدينة", "الكوفة", "مكة", "بغداد"], 1],
+    ["m", "من أبرز تلاميذ الإمام أبي حنيفة:", ["أحمد بن حنبل", "حماد بن أبي سليمان", "أبو يوسف", "الشافعي"], 2],
+    ["m", "لُقب أبو حنيفة بالإمام الأعظم لما تميز به من:", ["علم غزير", "ورع عظيم", "مكانة رفيعة", "جميع ما سبق"], 3],
+    ["m", "من مؤلفات الإمام أبي حنيفة:", ["الموطأ", "الأم", "الفقه الأكبر", "الجامع الصحيح"], 2],
+    ["m", "توفي الإمام أبو حنيفة في بغداد عام:", ["120هـ", "130هـ", "145هـ", "150هـ"], 3],
+    ["m", "من وسائل الثبات على الطاعة:", ["التسويف", "تنظيم الوقت", "الإهمال", "الكسل"], 1],
+    ["m", "من علامات المؤمن الصادق:", ["الانشغال بالدنيا", "كثرة النوم", "المداومة على الطاعة", "التسويف والكسل"], 2],
+    ["t", "اعتمد الإمام أبو حنيفة في فقهه على القرآن والسنة فقط.", 0],
+    ["t", "عُرف أبو حنيفة بصدقه في التجارة وعدله في التعامل.", 1],
+    ["t", "تقتصر العبادة في الإسلام على الصلاة والصيام فقط.", 0],
+    ["t", "النبي ﷺ لم يخطط للهجرة وترك الأمر لله متوكلاً عليه.", 0],
+    ["e", "ما المقصود بقول النبي ﷺ: «أحب الأعمال إلى الله أدومها وإن قل»؟", "أن العمل القليل المستمر أحب إلى الله من العمل الكثير المنقطع."]
+  ]},
+  ic: { n: "تكنولوجيا", i: "💻", q: [
+    ["m", "ما التعريف الصحيح للخوارزمية؟", ["برنامج كمبيوتر جاهز للتشغيل", "مجموعة من الخطوات العشوائية", "مجموعة من الخطوات المرتبة والمنطقية لحل مشكلة", "لغة برمجة متخصصة"], 2],
+    ["m", "أي شكل يستخدم للبداية والنهاية في خريطة التدفق؟", ["المستطيل", "الشكل البيضاوي", "المعين", "متوازي الأضلاع"], 1],
+    ["m", "أي شكل في خريطة التدفق يستخدم لاتخاذ القرار (الشرط)؟", ["الشكل البيضاوي", "المستطيل", "المعين", "متوازي الأضلاع"], 2],
+    ["m", "ما الغرض من متوازي الأضلاع في خريطة التدفق؟", ["العمليات الحسابية", "اتخاذ القرارات", "الإدخال والإخراج", "بداية ونهاية البرنامج"], 2],
+    ["m", "أي نوع من الخوارزميات يعتمد على جملة if للتحقق من شرط معين؟", ["التسلسلية", "الشرطية", "التكرارية", "الترتيب"], 1],
+    ["m", "أي مما يلي يمثل الخطوة الأولى عند مواجهة مشكلة جديدة؟", ["التعرف على الأنماط", "تحليل المشكلة", "التجريد", "تصميم الخوارزمية"], 1],
+    ["m", "المصطلح الذي يعبر عن التركيز على المعلومات المهمة واستبعاد التفاصيل غير الضرورية:", ["الخوارزمية", "تحليل المشكلة", "التعرف على الأنماط", "التجريد"], 3],
+    ["m", "ماذا يحدث إذا أدخل المستخدم كلمة «عشرة» عند استخدام الدالة int() في بايثون؟", ["يتم تحويلها إلى 10", "يظهر خطأ ValueError", "تأخذ القيمة 0", "يتجاهل الإدخال"], 1],
+    ["t", "الجملة if تستخدم في الخوارزميات التكرارية فقط.", 0],
+    ["t", "المستطيل في خريطة التدفق يمثل العمليات الحسابية أو الخطوات الثابتة.", 1],
+    ["t", "في بايثون تقوم الدالة range(1, 6) بتوليد الأرقام من 1 إلى 6.", 0],
+    ["t", "في بايثون يستخدم الرمز % لحساب باقي القسمة.", 1],
+    ["t", "إذا كان باقي قسمة رقم على 2 يساوي صفراً فهذا يعني أن الرقم فردي.", 0],
+    ["t", "التعلم العميق يستخدم الشبكات العصبية الاصطناعية.", 1]
+  ]}
 };
-const app=document.getElementById('app');
-let sb,ans,t0,tm,self,res;
-const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-function home(){
-clearInterval(tm);
-app.innerHTML=`<a class="top" href="https://hardagaems122-create.github.io/hgb-studio/#index" target="_blank" rel="noopener"><b>أفضل موقع شحن ألعاب</b><span>شحن سريع وآمن لكل ألعابك المفضلة بأفضل الأسعار</span><br><i>ادخل الموقع الآن</i></a>
-<h1>مراجعة ثالثة إعدادي</h1><p class="s">اختر المادة وابدأ امتحان الوحدة</p>
-<h2>حساباتي</h2><div class="lk"><a href="https://www.tiktok.com/@abdullah_1_x" target="_blank" rel="noopener">تيك توك</a><a href="https://www.youtube.com/@abdulllah-12-x" target="_blank" rel="noopener">يوتيوب</a></div>
-<h2>المواد</h2><div class="g">${Object.keys(D).map(k=>`<button class="sub" data-k="${k}"><em>${D[k].i}</em>${D[k].n}</button>`).join('')}</div>`;
-app.querySelectorAll('.sub').forEach(b=>b.onclick=()=>units(b.dataset.k));scrollTo(0,0)}
-function units(k){
-sb=k;
-app.innerHTML=`<button class="bk" id="bk">› رجوع</button><h1>${D[k].i} ${D[k].n}</h1><p class="s">اختر الوحدة</p><br>
-<button class="u on" id="u1">الوحدة الأولى<small>${D[k].q.length} سؤال</small></button>
-${['الثانية','الثالثة','الرابعة'].map(x=>`<button class="u off" disabled>الوحدة ${x}<small>قريباً</small></button>`).join('')}`;
-document.getElementById('bk').onclick=home;document.getElementById('u1').onclick=quiz;scrollTo(0,0)}
-function quiz(){
-const q=D[sb].q;ans=q.map(()=>null);t0=Date.now();
-const tag={m:'اختر',t:'صح أم خطأ',e:'مقالي'};
-app.innerHTML=`<div class="bar"><button class="bk" id="bk">› خروج</button><b>${D[sb].n} - الوحدة الأولى</b><span class="tm" id="tm">00:00</span></div><br>
-${q.map((x,i)=>`<div class="q"><div class="qt"><span class="tag">${tag[x[0]]}</span>${i+1}) ${x[1]}</div>
-${x[0]=='m'?x[2].map((o,j)=>`<label class="o"><input type="radio" name="q${i}" value="${j}">${o}</label>`).join(''):x[0]=='t'?`<label class="o"><input type="radio" name="q${i}" value="1">صح</label><label class="o"><input type="radio" name="q${i}" value="0">خطأ</label>`:`<textarea placeholder="اكتب إجابتك هنا (اختياري)" data-e="${i}"></textarea>`}</div>`).join('')}
-<button class="b" id="sh">شوف نتيجتك</button><br><br>`;
-document.getElementById('bk').onclick=()=>units(sb);
-document.getElementById('sh').onclick=result;
-app.querySelectorAll('input').forEach(r=>r.onchange=()=>{ans[+r.name.slice(1)]=+r.value});
-clearInterval(tm);tm=setInterval(()=>{document.getElementById('tm').textContent=fmt(Math.floor((Date.now()-t0)/1000))},500);scrollTo(0,0)}
-function result(){
-clearInterval(tm);
-const q=D[sb].q,secs=Math.floor((Date.now()-t0)/1000);
-const au=q.map((x,i)=>i).filter(i=>q[i][0]!='e'),es=q.map((x,i)=>i).filter(i=>q[i][0]=='e');
-const ok=au.filter(i=>ans[i]===q[i][3]||(q[i][0]=='t'&&ans[i]===q[i][2]));
-const bad=au.filter(i=>!ok.includes(i));
-self={};
-const show=i=>{const x=q[i];const c=x[0]=='m'?x[2][x[3]]:(x[2]?'صح':'خطأ');
-const y=ans[i]===null?'لم تجب':(x[0]=='m'?x[2][ans[i]]:(ans[i]?'صح':'خطأ'));
-return `<div class="q bad"><div class="qt">${i+1}) ${x[1]}</div><div class="me">إجابتك: ${y}</div><div class="ans">الإجابة الصحيحة: ${c}</div></div>`};
-app.innerHTML=`<button class="bk" id="bk">› رجوع للوحدات</button>
-<div class="big"><span>${D[sb].n} - الوحدة الأولى</span><strong id="sc"></strong><div id="pc" class="tag"></div>
-<div class="st"><div><b>${ok.length}</b>صح</div><div><b>${bad.length}</b>غلط</div><div><b>${fmt(secs)}</b>المدة</div></div></div>
-${bad.length?`<h2>الأسئلة اللي غلطت فيها</h2>${bad.map(show).join('')}`:'<h2>ممتاز! كل إجاباتك صح 🔥</h2>'}
-${es.length?`<h2>الأسئلة المقالية: قارن إجابتك بالنموذجية وقيّم نفسك</h2>${es.map(i=>`<div class="q"><div class="qt">${i+1}) ${q[i][1]}</div><div class="ans">الإجابة النموذجية: ${q[i][2]}</div><div class="sf" data-i="${i}"><button data-v="1">✅ إجابتي صح</button><button data-v="0">❌ إجابتي غلط</button></div></div>`).join('')}`:''}
-<button class="b r" id="re">أعد الامتحان</button><br><br>`;
-const upd=()=>{const e=Object.values(self).filter(v=>v==1).length,t=au.length+es.length,s=ok.length+e;
-document.getElementById('sc').textContent=s+' / '+t;document.getElementById('pc').textContent='النسبة: '+Math.round(s/t*100)+'%'+(Object.keys(self).length<es.length?' (تحسب المقالي بعد تقييمك لنفسك)':'')};
-app.querySelectorAll('.sf').forEach(d=>d.querySelectorAll('button').forEach(b=>b.onclick=()=>{self[d.dataset.i]=+b.dataset.v;d.querySelectorAll('button').forEach(x=>x.className='');b.className=b.dataset.v==1?'a':'w';upd()}));
-upd();
-document.getElementById('bk').onclick=()=>units(sb);document.getElementById('re').onclick=quiz;scrollTo(0,0)}
+
+const app = document.getElementById('app');
+let sb, ans, t0, tm, self;
+const fmt = s => String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+
+function home() {
+  clearInterval(tm);
+  app.innerHTML = `
+    <a class="top-banner" href="https://hardagaems122-create.github.io/hgb-studio/#index" target="_blank" rel="noopener">
+      <b>⚡ أفضل موقع شحن ألعاب ⚡</b>
+      <span>شحن سريع وآمن لكل ألعابك المفضلة بأفضل الأسعار</span><br>
+      <i>ادخل الموقع الآن 🔥</i>
+    </a>
+
+    <section class="hero">
+      <img src="شحن جميع الا.png" alt="GradeUp" class="hero-logo">
+      <h1>مرحباً بك في موقع GradeUp</h1>
+      <p>مرحباً بك في منصتنا! هنا هتطلع من الموقع ناجح بإذن الله، مع مراجعة قوية وشاملة للصف الثالث الإعدادي في مواد: العلوم، الدين الإسلامي، التكنولوجيا، والدراسات الاجتماعية!</p>
+      
+      <div class="social-sec">
+        <div class="social-title">تابعنا على المنصات الرسمية:</div>
+        <div class="social-grid">
+          <a class="social-btn tiktok" href="https://www.tiktok.com/@abdullah_1_x" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.12V9.31a6.33 6.33 0 0 0-1-.08A6.26 6.26 0 0 0 3 15.5a6.26 6.26 0 0 0 6.26 6.25 6.26 6.26 0 0 0 6.26-6.25V9.07a8.28 8.28 0 0 0 4.07 1.07V6.69z"/></svg>
+            تيك توك
+          </a>
+          <a class="social-btn youtube" href="https://www.youtube.com/@abdulllah-12-x" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            يوتيوب
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="sec-title">📚 اختر المادة وابدأ مراجعتك:</h2>
+    <div class="g">
+      ${Object.keys(D).map(k => `
+        <button class="sub" data-k="${k}">
+          <em>${D[k].i}</em>${D[k].n}
+        </button>
+      `).join('')}
+    </div>
+  `;
+  
+  app.querySelectorAll('.sub').forEach(b => b.onclick = () => units(b.dataset.k));
+  window.scrollTo(0,0);
+}
+
+function units(k) {
+  sb = k;
+  app.innerHTML = `
+    <button class="bk" id="bk">‹ رجوع للرئيسية</button>
+    <h1 style="color: var(--neon-yellow); text-shadow: 0 0 10px var(--neon-yellow-glow); margin-bottom: 5px;">${D[k].i} ${D[k].n}</h1>
+    <p style="color: var(--text-muted); margin-bottom: 20px;">اختر الوحدة للبدء في الاختبار</p>
+    <button class="u on" id="u1">الوحدة الأولى <small>(${D[k].q.length} سؤال)</small></button>
+    ${['الثانية', 'الثالثة', 'الرابعة'].map(x => `<button class="u off" disabled>الوحدة ${x} <small>(قريباً)</small></button>`).join('')}
+  `;
+  document.getElementById('bk').onclick = home;
+  document.getElementById('u1').onclick = quiz;
+  window.scrollTo(0,0);
+}
+
+function quiz() {
+  const q = D[sb].q;
+  ans = q.map(() => null);
+  t0 = Date.now();
+  const tag = { m: 'اختيار من متعدد', t: 'صح أم خطأ', e: 'سؤال مقالي' };
+  
+  app.innerHTML = `
+    <div class="bar">
+      <button class="bk" id="bk" style="margin:0;">‹ خروج</button>
+      <b>${D[sb].n} - الوحدة الأولى</b>
+      <span class="tm" id="tm">00:00</span>
+    </div>
+    ${q.map((x, i) => `
+      <div class="q">
+        <div class="qt"><span class="tag">[${tag[x[0]]}]</span>${i + 1}) ${x[1]}</div>${x[0] === 'm' ? x[2].map((o, j) => `<label class="o"><input type="radio" name="q${i}" value="${j}">${o}</label>`).join('') :
+          x[0] === 't' ? `<label class="o"><input type="radio" name="q${i}" value="1">صح</label><label class="o"><input type="radio" name="q${i}" value="0">خطأ</label>` :
+          `<textarea placeholder="اكتب إجابتك هنا للتقييم..." data-e="${i}"></textarea>`
+        }
+      </div>
+    `).join('')}
+    <button class="b" id="sh">شوف نتيجتك 🔥</button>
+  `;
+  
+  document.getElementById('bk').onclick = () => units(sb);
+  document.getElementById('sh').onclick = result;
+  app.querySelectorAll('input').forEach(r => {
+    r.onchange = () => { ans[+r.name.slice(1)] = +r.value; };
+  });
+  
+  clearInterval(tm);
+  tm = setInterval(() => {
+    document.getElementById('tm').textContent = fmt(Math.floor((Date.now() - t0) / 1000));
+  }, 500);
+  window.scrollTo(0,0);
+}
+
+function result() {
+  clearInterval(tm);
+  const q = D[sb].q, secs = Math.floor((Date.now() - t0) / 1000);
+  const au = q.map((x, i) => i).filter(i => q[i][0] !== 'e');
+  const es = q.map((x, i) => i).filter(i => q[i][0] === 'e');
+  const ok = au.filter(i => ans[i] === q[i][3] || (q[i][0] === 't' && ans[i] === q[i][2]));
+  const bad = au.filter(i => !ok.includes(i));
+  self = {};
+
+  const show = i => {
+    const x = q[i];
+    const c = x[0] === 'm' ? x[2][x[3]] : (x[2] ? 'صح' : 'خطأ');
+    const y = ans[i] === null ? 'لم تجب' : (x[0] === 'm' ? x[2][ans[i]] : (ans[i] ? 'صح' : 'خطأ'));
+    return `<div class="q bad"><div class="qt">${i + 1}) ${x[1]}</div><div class="me">إجابتك: ${y}</div><div class="ans">الإجابة الصحيحة: ${c}</div></div>`;
+  };
+
+  app.innerHTML = `
+    <button class="bk" id="bk">‹ رجوع للوحدات</button>
+    <div class="big">
+      <span>${D[sb].n} - نتيجة اختبار الوحدة الأولى</span>
+      <strong id="sc"></strong>
+      <div id="pc" class="tag" style="font-size:1.1rem; margin-top:5px;"></div>
+      <div class="st">
+        <div><b>${ok.length}</b>إجابة صحيحة</div>
+        <div><b>${bad.length}</b>إجابة خاطئة</div>
+        <div><b>${fmt(secs)}</b>الوقت المستغرق</div>
+      </div>
+    </div>
+    ${bad.length ? `<h2 class="sec-title">❌ الأسئلة التي أخطأت فيها:</h2>${bad.map(show).join('')}` : '<h2 class="sec-title">🎉 ممتاز جداً! كل إجاباتك صحيحة 100%</h2>'}
+    ${es.length ? `<h2 class="sec-title">📝 الأسئلة المقالية (قارن إجابتك بالنموذج):</h2>${es.map(i => `
+      <div class="q">
+        <div class="qt">${i + 1}) ${q[i][1]}</div>
+        <div class="ans">الإجابة النموذجية: ${q[i][2]}</div>
+        <div class="sf" data-i="${i}">
+          <button data-v="1">✅ إجابتك صحيحة</button>
+          <button data-v="0">❌ إجابتك خاطئة</button>
+        </div>
+      </div>
+    `).join('')}` : ''}
+    <button class="b r" id="re">إعادة الاختبار 🔄</button>
+  `;
+
+  const upd = () => {
+    const e = Object.values(self).filter(v => v === 1).length;
+    const t = au.length + es.length;
+    const s = ok.length + e;
+    document.getElementById('sc').textContent = s + ' / ' + t;
+    document.getElementById('pc').textContent = 'النسبة المئوية: ' + Math.round((s / t) * 100) + '%';
+  };
+
+  app.querySelectorAll('.sf').forEach(d => d.querySelectorAll('button').forEach(b => b.onclick = () => {
+    self[d.dataset.i] = +b.dataset.v;
+    d.querySelectorAll('button').forEach(x => x.className = '');
+    b.className = b.dataset.v == 1 ? 'a' : 'w';
+    upd();
+  }));
+
+  upd();
+  document.getElementById('bk').onclick = () => units(sb);
+  document.getElementById('re').onclick = quiz;
+  window.scrollTo(0,0);
+}
+
 home();
 </script>
 </body>
